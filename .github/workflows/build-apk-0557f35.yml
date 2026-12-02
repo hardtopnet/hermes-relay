@@ -1,0 +1,16 @@
+name: Build sideload APK for 0557f35
+
+on:
+  push:
+    branches:
+      - build/apk-0557f35
+
+permissions:
+  contents: read
+
+jobs:
+  release-smoke:
+    uses: ./.github/workflows/android-on-demand.yml
+    with:
+      head_sha: "0557f356712ba4525f83303db57b5d66d7557740"
+      preset: "release-smoke"
